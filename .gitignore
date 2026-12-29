@@ -40,3 +40,7 @@ smoke-*.mjs
 *.log
 /methul logo.png
 /my image.png
+
+# netlify
+.netlify
+

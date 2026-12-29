@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#1e3a6b"/><stop offset="100%" stop-color="#09142a"/></radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#g)" stroke="#7dd3fc" stroke-width="4"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M256 132 L340 170 L340 260 C340 320 304 362 256 392 C208 362 172 320 172 260 L172 170 Z" fill="#2563eb" fill-opacity="0.22" stroke="#93c5fd" stroke-width="3"/>
+  <path d="M220 286 L220 210 L292 210 L292 286 M220 248 L280 248" fill="none" stroke="#bfdbfe" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="392" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" letter-spacing="8" fill="#7dd3fc">GAMPAHA</text>
+  <text x="256" y="424" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" letter-spacing="5" fill="#93a5bf">BANDARANAYAKE</text>
+</svg>

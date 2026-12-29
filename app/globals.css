@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — midnight navy, electric blue, cyan highlights      */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #080d18;
+  --color-bg-soft: #0b1220;
+  --color-card: #111b2b;
+  --color-raised: #162338;
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-sky: #38bdf8;
+  --color-highlight: #60a5fa;
+  --color-ink: #f1f5f9;
+  --color-muted: #aab7ca;
+  --color-dim: #8996aa;
+  --color-line: #25334a;
+  --color-success: #22c55e;
+
+  --breakpoint-xs: 26rem;
+
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 18px 60px -18px rgba(37, 99, 235, 0.55);
+  --shadow-card: 0 30px 80px -40px rgba(0, 0, 0, 0.85);
+
+  --animate-spin-slow: spin 26s linear infinite;
+  --animate-spin-slower: spin 48s linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1.05s steps(1, end) infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-scan: scan 5.5s linear infinite;
+  --animate-nudge: nudge 1.9s ease-in-out infinite;
+  --animate-scroll-dot: scroll-dot 1.9s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(560%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #2563eb #070c16;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: #080d18;
+    color: #f1f5f9;
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.55);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Custom scrollbar — WebKit / Blink */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070c16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563eb 0%, #38bdf8 100%);
+    border-radius: 999px;
+    border: 2px solid #070c16;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #3b82f6 0%, #7dd3fc 100%);
+  }
+  ::-webkit-scrollbar-corner {
+    background: #070c16;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Keep anchored sections clear of the fixed navigation bar. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components / utilities                                            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Padded layout frame with balanced gutters, used by the hero and navbar. */
+  .shell-wide {
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5.5vw, 5rem);
+  }
+
+  .text-label {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .glass {
+    background: linear-gradient(155deg, rgba(17, 27, 43, 0.86) 0%, rgba(11, 18, 32, 0.78) 100%);
+    border: 1px solid rgba(37, 51, 74, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-soft {
+    background: rgba(11, 18, 32, 0.58);
+    border: 1px solid rgba(37, 51, 74, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(98deg, #f1f5f9 4%, #bfdbfe 42%, #60a5fa 72%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(100deg, #60a5fa 0%, #38bdf8 55%, #bae6fd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-wordmark {
+    background: linear-gradient(180deg, rgba(147, 197, 253, 0.34) 0%, rgba(56, 189, 248, 0.14) 48%, rgba(37, 99, 235, 0.03) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(125, 160, 220, 0.08);
+  }
+
+  .hero-accent-word {
+    background: linear-gradient(180deg, #5a9bff 0%, #2f74f6 55%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.28) 18%, rgba(56, 189, 248, 0.36) 50%, rgba(96, 165, 250, 0.28) 82%, transparent 100%);
+  }
+
+  .bg-grid-layer {
+    background-image: linear-gradient(rgba(125, 160, 220, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 160, 220, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 85% 62% at 50% 34%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 62% at 50% 34%, #000 25%, transparent 78%);
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.035;
+    mix-blend-mode: soft-light;
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+  }
+
+  /* Custom modal scrollbars inherit the global blue scrollbar automatically. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+.intro-particles [data-portrait-static]:not([data-revealed="true"]) {
+  opacity: 0;
+}
+
+/*  Hero portrait intro                                                */
+/* ------------------------------------------------------------------ */
+/*
+ * Added to <html> before first paint by the inline bootstrap script in
+ * app/layout.tsx when the device will run the particle sculpture. It keeps the
+ * static blue portrait hidden so it cannot flash before the particles
+ * assemble. If the engine ever falls back, `ParticleHero` removes the class
+ * and the static portrait fades in.
+ */
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

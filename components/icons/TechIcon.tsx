@@ -1,0 +1,110 @@
+import type { ComponentType, SVGProps } from "react";
+import {
+  SiC,
+  SiCplusplus,
+  SiCss,
+  SiExpress,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiLinux,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenjdk,
+  SiPhp,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiShadcnui,
+  SiSharp,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
+import {
+  Binary,
+  Calculator,
+  CircuitBoard,
+  CloudUpload,
+  Code2,
+  Cpu,
+  CreditCard,
+  Database,
+  FileText,
+  Globe,
+  Microchip,
+  Palette,
+  PenTool,
+  Presentation,
+  Server,
+  ShieldCheck,
+  Webhook,
+  Wrench,
+  Zap,
+} from "lucide-react";
+import { techLabel } from "@/data/tech";
+
+type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
+
+const icons: Record<string, IconComponent> = {
+  html: SiHtml5,
+  css: SiCss,
+  javascript: SiJavascript,
+  typescript: SiTypescript,
+  react: SiReact,
+  nextjs: SiNextdotjs,
+  tailwindcss: SiTailwindcss,
+  shadcnui: SiShadcnui,
+  supabase: SiSupabase,
+  rest: Webhook,
+  database: Database,
+  authentication: ShieldCheck,
+  server: Server,
+  python: SiPython,
+  java: SiOpenjdk,
+  c: SiC,
+  cpp: SiCplusplus,
+  csharp: SiSharp,
+  php: SiPhp,
+  nodejs: SiNodedotjs,
+  express: SiExpress,
+  postgresql: SiPostgresql,
+  mysql: SiMysql,
+  mongodb: SiMongodb,
+  eef: Zap,
+  circuits: CircuitBoard,
+  embedded: Cpu,
+  microcontrollers: Microchip,
+  matlab: Calculator,
+  figma: SiFigma,
+  uiux: PenTool,
+  graphic: Palette,
+  presentation: Presentation,
+  git: SiGit,
+  github: SiGithub,
+  vscode: VscVscode,
+  linux: SiLinux,
+  vps: CloudUpload,
+  vercel: SiVercel,
+  devtools: Wrench,
+  payhere: CreditCard,
+  payment: CreditCard,
+  reactpdf: FileText,
+  webdev: Globe,
+  binary: Binary,
+};
+
+export default function TechIcon({ id, className }: { id: string; className?: string }) {
+  const Icon = icons[id] ?? Code2;
+  return <Icon aria-hidden focusable="false" className={className} />;
+}
+
+export function techName(id: string) {
+  return techLabel(id);
+}

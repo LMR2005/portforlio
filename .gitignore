@@ -1,0 +1,42 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*
+.env*.local
+
+# vercel
+.vercel
+
+# local-only / non-portfolio
+/memory-palace/
+/portforlio/
+/blender-project/
+/references/
+/_smoke/
+/_smoke.*
+smoke-*.png
+smoke-*.mjs
+*.log
+/methul logo.png
+/my image.png

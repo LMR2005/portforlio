@@ -10,8 +10,6 @@ import HeroProjectsTransition from "@/components/motion/HeroProjectsTransition";
 import Projects from "@/components/projects/Projects";
 import { getProjects } from "@/lib/projects-store";
 
-export const dynamic = "force-dynamic";
-
 export default async function HomePage() {
   const projects = await getProjects();
   return (
